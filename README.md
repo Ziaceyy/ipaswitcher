@@ -1,96 +1,75 @@
-<p align="center"><img src="docs/images/icone.svg" width="128" alt=""></p>
+<p align="center"><img src="docs/images/icon.svg" width="128" alt=""></p>
 <h1 align="center">IPASwitcher</h1>
-<p align="center"><b>Installer une IPA sur iPhone, depuis Windows ou Mac.</b><br>Gratuit, code source ouvert, sans jailbreak ni compte développeur payant.</p>
+<p align="center"><b>Install an IPA on your iPhone from Windows or Mac.</b><br>Free, open source, no jailbreak and no paid developer account.</p>
 <p align="center">
-  <a href="https://github.com/Ziaceyy/ipaswitcher/releases/latest/download/IPASwitcher-setup.exe"><b>Télécharger pour Windows</b></a> ·
-  <a href="https://github.com/Ziaceyy/ipaswitcher/releases/latest/download/IPASwitcher.dmg"><b>Télécharger pour Mac</b></a> ·
-  <a href="https://github.com/Ziaceyy/ipaswitcher/releases/latest">Nouveautés</a> ·
-  <a href="README.en.md">English</a>
+  <a href="https://github.com/Ziaceyy/ipaswitcher/releases/latest/download/IPASwitcher-setup.exe"><b>Download for Windows</b></a> ·
+  <a href="https://github.com/Ziaceyy/ipaswitcher/releases/latest/download/IPASwitcher.dmg"><b>Download for Mac</b></a> ·
+  <a href="https://github.com/Ziaceyy/ipaswitcher/releases/latest">Release notes</a> ·
+  <a href="README.fr.md">Français</a>
 </p>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/accueil-sombre.webp">
-  <img src="docs/images/accueil-clair.webp" alt="Une app prête à installer, en cours d’envoi, puis installée sur l’iPhone">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/home-en-dark.webp">
+  <img src="docs/images/home-en-light.webp" alt="An app ready to install, being sent, then installed on the iPhone">
 </picture>
 
-## Trois gestes
+## How it works
 
-1. **Branchez** l’iPhone, déverrouillez-le et touchez « Se fier ».
-2. **Déposez** l’IPA dans la fenêtre.
-3. **Cliquez** sur « Installer ».
+1. **Plug in** your iPhone, unlock it and tap “Trust”.
+2. **Drop** the IPA into the window.
+3. **Click** “Install”.
 
-La première fois, IPASwitcher demande un Apple ID, puis le code envoyé par Apple. Un compte gratuit suffit, et ce n’est pas forcément celui de l’iPhone.
+The first time, IPASwitcher asks for an Apple ID and the code Apple sends you. A free account is enough, and it doesn’t have to be the one on the iPhone.
 
-## Ce qu’il fait pour vous
+- **Expiry dates at a glance.** Apps sideloaded with a free account last 7 days. The list shows how long is left, and “Renew” gives them 7 more without erasing their data.
+- **Automatic updates.** IPASwitcher offers new versions by itself.
+- **Clear errors**, with the technical details underneath.
+- **It follows your computer**, light or dark, in English or French.
 
-- **Il surveille les dates.** Une app installée avec un compte gratuit dure 7 jours. La liste indique ce qu’il reste, et « Renouveler » repart pour 7 jours sans effacer les données de l’app.
-- **Il se met à jour.** Quand une version sort, IPASwitcher la propose de lui-même. Un clic, et il redémarre à jour.
-- **Il explique ce qui bloque.** iPhone verrouillé, mot de passe refusé, limite d’Apple atteinte : une phrase claire, avec le détail technique en dessous.
-- **Il suit votre ordinateur**, en clair comme en sombre.
-
-## Votre Apple ID
+## Your Apple ID
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/connexion-sombre.webp">
-  <img src="docs/images/connexion-clair.webp" alt="La connexion à l’Apple ID, puis le code de vérification">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/sign-in-en-dark.webp">
+  <img src="docs/images/sign-in-en-light.webp" alt="Signing in with an Apple ID, then the verification code">
 </picture>
 
-- La connexion se fait avec Apple. Votre mot de passe est gardé dans le coffre de votre système : le Gestionnaire d’identification de Windows, ou le trousseau du Mac.
-- Il n’y a pas de serveur IPASwitcher, ni de statistiques, ni de publicité. L’app contacte Apple, `ani.iloader.app` (ci-dessous) et GitHub, pour ses mises à jour.
-- Pour se connecter, il faut se présenter à Apple comme un Mac. Un service extérieur, `ani.iloader.app`, s’en charge. Il ne reçoit ni votre adresse, ni votre mot de passe. S’il est en panne, la connexion attend son retour.
-- Vous préférez séparer ? Un second Apple ID, réservé à cet usage, marche aussi. Gardez toujours le même pour une app : avec un autre, elle s’installe en double.
+- Your password is stored in your system’s vault: Windows Credential Manager or the Mac keychain.
+- There is no IPASwitcher server, no tracking and no ads. The app contacts Apple, `ani.iloader.app` (below) and GitHub, for its updates.
+- To sign in, a computer has to introduce itself to Apple as a Mac. A third-party service, `ani.iloader.app`, takes care of that. It receives neither your email address nor your password. If it is down, signing in has to wait.
+- Rather keep things separate? A second Apple ID just for this works too. Always use the same one for a given app: with another, it installs as a second copy.
 
-## Installer IPASwitcher
+## Install
 
-### Windows
+**Windows:** install **Apple Devices** from the Microsoft Store, then open [IPASwitcher-setup.exe](https://github.com/Ziaceyy/ipaswitcher/releases/latest/download/IPASwitcher-setup.exe). If SmartScreen appears, click **More info**, then **Run anyway**.
 
-1. Installez **Appareils Apple** depuis le Microsoft Store, si ce n’est pas déjà fait.
-2. Ouvrez [IPASwitcher-setup.exe](https://github.com/Ziaceyy/ipaswitcher/releases/latest/download/IPASwitcher-setup.exe).
-3. Si « Windows a protégé votre ordinateur » s’affiche, cliquez sur **Informations complémentaires**, puis **Exécuter quand même**.
+**Mac (macOS 13 or later, Apple Silicon or Intel):** open [IPASwitcher.dmg](https://github.com/Ziaceyy/ipaswitcher/releases/latest/download/IPASwitcher.dmg) and drag the app to **Applications**. Open it once, then go to **System Settings > Privacy & Security** and click **Open Anyway**.
 
-### Mac
+These warnings appear because IPASwitcher has no paid certificate from Microsoft or Apple.
 
-1. Ouvrez [IPASwitcher.dmg](https://github.com/Ziaceyy/ipaswitcher/releases/latest/download/IPASwitcher.dmg) et glissez IPASwitcher dans **Applications**. Lancée depuis le DMG, l’app ne peut pas se mettre à jour.
-2. Ouvrez-la une première fois : macOS la bloque.
-3. Allez dans **Réglages Système > Confidentialité et sécurité**, descendez, et cliquez sur **Ouvrir quand même**.
+**If the app won’t open on the iPhone:** trust your Apple ID in **Settings > General > VPN & Device Management**, then turn on **Settings > Privacy & Security > Developer Mode**.
 
-Il faut macOS 13 ou plus récent, sur Apple Silicon ou Intel. Après une mise à jour, macOS peut redemander l’accès au trousseau.
+## Apple’s limits for free accounts
 
-Ces avertissements viennent du fait qu’IPASwitcher n’a pas de certificat payant, ni chez Microsoft, ni chez Apple.
+7 days per app, 3 apps at a time per iPhone, 10 new apps per week. The IPA must be decrypted: App Store files can’t be installed this way.
 
-## Si l’app ne s’ouvre pas sur l’iPhone
+## Source code
 
-1. **Réglages > Général > VPN et gestion de l’appareil** : touchez votre Apple ID, puis faites-lui confiance.
-2. **Réglages > Confidentialité et sécurité > Mode développeur** : activez-le, l’iPhone redémarre.
-
-## Les limites d’Apple
-
-| Avec un Apple ID gratuit | |
-|---|---|
-| Durée d’une app | 7 jours, à renouveler |
-| Apps en même temps | 3 par iPhone |
-| Nouvelles apps | 10 par semaine |
-
-Il faut une IPA déchiffrée : celles de l’App Store ne s’installent pas ainsi.
-
-## Le code source
-
-Tauri, une interface sans framework, et le moteur [isideload](https://github.com/nab138/isideload). Il faut [Node.js](https://nodejs.org) et [Rust](https://rustup.rs).
+Tauri, a framework-free interface, and the [isideload](https://github.com/nab138/isideload) engine. You need [Node.js](https://nodejs.org) and [Rust](https://rustup.rs).
 
 ```
 npm install
-npm run app        # lancer
+npm run app        # run
 npm test           # tests
-npm run installer -- --config "{\"bundle\":{\"createUpdaterArtifacts\":false}}"   # construire
+npm run installer -- --config "{\"bundle\":{\"createUpdaterArtifacts\":false}}"   # build
 ```
 
-Un problème, une idée ? [Ouvrez un ticket](https://github.com/Ziaceyy/ipaswitcher/issues), sans y mettre votre adresse Apple ni l’identifiant de l’iPhone. Pour une faille de sécurité, suivez [SECURITY.md](SECURITY.md).
+A problem, an idea? [Open an issue](https://github.com/Ziaceyy/ipaswitcher/issues), without your Apple email address or your iPhone’s identifier. For a security flaw, see [SECURITY.md](SECURITY.md).
 
-## Mentions légales
+## Legal
 
-- **Projet indépendant.** IPASwitcher n’est ni affilié à Apple, ni approuvé, ni soutenu par Apple. Apple, iPhone, iOS, Mac, macOS, App Store et Xcode sont des marques d’Apple Inc. Windows et Microsoft Store sont des marques de Microsoft. Ces noms servent uniquement à décrire la compatibilité.
-- **Votre responsabilité.** N’installez que des apps que vous avez le droit d’utiliser. IPASwitcher ne fournit aucune app et ne contourne aucune protection contre la copie. Il se sert de votre compte Apple par des moyens qu’Apple ne documente pas : les conditions d’Apple s’appliquent à vous, et Apple peut limiter un compte.
-- **Sans garantie.** Le logiciel est fourni tel quel, sous [licence MIT](LICENSE).
-- **Composants tiers.** Leurs licences sont dans [LICENCES-TIERCES.txt](LICENCES-TIERCES.txt). Merci à [isideload](https://github.com/nab138/isideload), [idevice](https://github.com/jkcoxson/idevice), [Tauri](https://tauri.app) et [Inter](https://rsms.me/inter/).
+- **Independent project.** IPASwitcher is not affiliated with, endorsed by or supported by Apple. Apple, iPhone, iOS, Mac, macOS, App Store and Xcode are trademarks of Apple Inc. Windows and Microsoft Store are trademarks of Microsoft. These names are used only to describe compatibility.
+- **Your responsibility.** Only install apps you have the right to use. IPASwitcher provides no apps and bypasses no copy protection. It uses your Apple account in ways Apple does not document: Apple’s terms apply to you, and Apple may restrict an account.
+- **No warranty.** Provided as is, under the [MIT license](LICENSE). Third-party licenses: [THIRD-PARTY-LICENSES.txt](THIRD-PARTY-LICENSES.txt).
+- **Thanks** to [isideload](https://github.com/nab138/isideload), [idevice](https://github.com/jkcoxson/idevice), [Tauri](https://tauri.app) and [Inter](https://rsms.me/inter/).
 
-<sub>Les captures montrent des données d’exemple.</sub>
+<sub>Screenshots show sample data.</sub>

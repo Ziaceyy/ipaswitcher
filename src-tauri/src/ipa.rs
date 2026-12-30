@@ -1,5 +1,6 @@
 //! Lecture des IPA et bibliothèque des apps installées (apps.json + une copie de chaque IPA pour la renouveler).
 use crate::error::{Failure, Result};
+use crate::lang::tr;
 use serde::{Deserialize, Serialize};
 use std::{
     fs,
@@ -28,7 +29,7 @@ pub struct App {
 }
 
 fn invalid(detail: impl ToString) -> Failure {
-    Failure::new("ipa", "Ce fichier n'est pas une IPA valide.", detail)
+    Failure::new("ipa", tr("This file isn’t a valid IPA.", "Ce fichier n’est pas une IPA valide."), detail)
 }
 
 pub fn read_ipa(path: &Path) -> Result<IpaInfo> {
@@ -108,7 +109,7 @@ impl Library {
         self.load()?
             .into_iter()
             .find(|a| a.udid == udid && a.bundle_id == bundle_id)
-            .ok_or_else(|| Failure::new("ipa", "Cette app n'est plus dans la liste.", bundle_id))
+            .ok_or_else(|| Failure::new("ipa", tr("This app is no longer in the list.", "Cette app n’est plus dans la liste."), bundle_id))
     }
 
     /// Range l'IPA qui vient d'être installée et met sa fiche à jour.

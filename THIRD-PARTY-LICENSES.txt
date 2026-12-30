@@ -1,7 +1,7 @@
-IPASwitcher est sous licence MIT. Il embarque les composants suivants, sans modification.
-Leur code source est disponible aux adresses indiquées.
+IPASwitcher is under the MIT license. It includes the following components, unmodified.
+Their source code is available at the addresses below.
 
-Police Inter
+Inter font
 
 Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
 
@@ -448,6 +448,7 @@ syn 3.0.12 — MIT OR Apache-2.0 — https://crates.io/crates/syn
 sync_wrapper 1.0.3 — Apache-2.0 — https://crates.io/crates/sync_wrapper
 synstructure 0.13.2 — MIT — https://crates.io/crates/synstructure
 synstructure 0.14.0 — MIT — https://crates.io/crates/synstructure
+sys-locale 0.3.2 — MIT OR Apache-2.0 — https://crates.io/crates/sys-locale
 system-configuration 0.8.0 — MIT OR Apache-2.0 — https://crates.io/crates/system-configuration
 system-configuration-sys 0.6.0 — MIT OR Apache-2.0 — https://crates.io/crates/system-configuration-sys
 tao 0.38.1 — Apache-2.0 — https://crates.io/crates/tao
@@ -1478,7 +1479,7 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
 ==============================================================================
 alloc-stdlib 0.3.0
 
-BSD-3-Clause : texte sur https://github.com/dropbox/rust-alloc-no-stdlib
+BSD-3-Clause: text at https://github.com/dropbox/rust-alloc-no-stdlib
 
 ==============================================================================
 anyhow 1.0.105, async-trait 0.1.95, constant_time_eq 0.6.2, dtoa 1.0.11, dyn-clone 1.0.20, erased-serde 0.4.12, itoa 1.0.19, libc 0.2.192, osakit 0.3.1, proc-macro2 1.0.113, quote 1.0.47, reqwest-middleware 0.5.2, rootcause 0.13.1, rootcause-internals 0.13.1, rustc-hash 2.1.5, semver 1.0.28, serde 1.0.230, serde-untagged 0.1.9, serde_core 1.0.230, serde_derive 1.0.230, serde_derive_internals 0.29.1, serde_json 1.0.157, serde_repr 0.1.21, syn 2.0.119, syn 3.0.12, thiserror 2.0.27, thiserror-impl 2.0.27, typed-path 0.13.0, typeid 1.0.3, unicode-ident 1.0.27
@@ -3285,7 +3286,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ==============================================================================
-cmov 0.5.4, ctutils 0.4.9, embed_plist 1.2.2, encoding_rs 0.8.44, flagset 0.4.7, multiversion_no_op 1.0.0, rustls-platform-verifier 0.7.1, serdect 0.4.3, serialize-to-javascript 0.1.2, serialize-to-javascript-impl 0.1.2, siphasher 1.0.6, utf8_iter 1.1.0, utf_types 1.0.0, zeroize 1.9.2, zeroize_derive 1.5.0
+cmov 0.5.4, ctutils 0.4.9, embed_plist 1.2.2, encoding_rs 0.8.44, flagset 0.4.7, multiversion_no_op 1.0.0, rustls-platform-verifier 0.7.1, serdect 0.4.3, serialize-to-javascript 0.1.2, serialize-to-javascript-impl 0.1.2, siphasher 1.0.6, sys-locale 0.3.2, utf8_iter 1.1.0, utf_types 1.0.0, zeroize 1.9.2, zeroize_derive 1.5.0
 
 Apache License
                            Version 2.0, January 2004
@@ -15161,6 +15162,31 @@ Permission is hereby granted, free of charge, to any person obtaining a copy of 
 The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+==============================================================================
+sys-locale 0.3.2
+
+MIT License
+
+Copyright (c) 2021 1Password
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 
 ==============================================================================
 system-configuration 0.8.0, system-configuration-sys 0.6.0

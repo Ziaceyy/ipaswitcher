@@ -1,5 +1,5 @@
 //! L'iPhone branché : le trouver, obtenir sa confiance, savoir ce qui y est installé.
-use crate::error::{Failure, Result};
+use crate::{error::{Failure, Result}, lang::tr};
 use idevice::{
     IdeviceError, IdeviceService,
     installation_proxy::InstallationProxyClient,
@@ -18,20 +18,22 @@ pub struct Device {
     version: String,
 }
 
-const NO_DRIVER: &str = if cfg!(target_os = "macos") {
-    "Le Mac n’arrive pas à parler à l’iPhone. Redémarrez-le."
-} else {
-    "Il manque « Appareils Apple », à installer depuis le Microsoft Store."
-};
+fn no_driver() -> &'static str {
+    if cfg!(target_os = "macos") {
+        tr("The Mac can’t talk to the iPhone. Restart the Mac.", "Le Mac n’arrive pas à parler à l’iPhone. Redémarrez le Mac.")
+    } else {
+        tr("“Apple Devices” is missing. Install it from the Microsoft Store.", "Il manque « Appareils Apple », à installer depuis le Microsoft Store.")
+    }
+}
 
 async fn usbmuxd() -> Result<UsbmuxdConnection> {
     UsbmuxdConnection::default()
         .await
-        .map_err(|e| Failure::new("driver", NO_DRIVER, e))
+        .map_err(|e| Failure::new("driver", no_driver(), e))
 }
 
 fn provider_of(device: &UsbmuxdDevice) -> Result<UsbmuxdProvider> {
-    let addr = UsbmuxdAddr::from_env_var().map_err(|e| Failure::new("driver", "Le pilote Apple est mal configuré.", e))?;
+    let addr = UsbmuxdAddr::from_env_var().map_err(|e| Failure::new("driver", tr("The Apple driver is misconfigured.", "Le pilote Apple est mal configuré."), e))?;
     Ok(device.to_provider(addr, "ipaswitcher"))
 }
 

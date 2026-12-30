@@ -23,12 +23,12 @@
     "icon": ["icons/icon.ico", "icons/icon.icns", "icons/128x128@2x.png"],
     "category": "Utility",
     "publisher": "Ziaceyy",
-    "copyright": "© 2026 Ziaceyy, licence MIT",
+    "copyright": "© 2026 Ziaceyy, MIT license",
     "homepage": "https://ziaceyy.github.io/ipaswitcher/",
-    "resources": { "../LICENSE": "LICENSE.txt", "../LICENCES-TIERCES.txt": "LICENCES-TIERCES.txt" },
+    "resources": { "../LICENSE": "LICENSE.txt", "../THIRD-PARTY-LICENSES.txt": "THIRD-PARTY-LICENSES.txt" },
     "createUpdaterArtifacts": true,
     "macOS": { "minimumSystemVersion": "13.0", "signingIdentity": "-" },
-    "windows": { "nsis": { "installerIcon": "icons/icon.ico", "languages": ["French"] } }
+    "windows": { "nsis": { "installerIcon": "icons/icon.ico", "languages": ["English", "French"] } }
   },
   "plugins": {
     "updater": {

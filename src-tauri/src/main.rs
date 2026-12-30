@@ -3,9 +3,11 @@
 mod device;
 mod error;
 mod ipa;
+mod lang;
 
 use error::{Failure, Result};
 use ipa::{App, IpaInfo, Library};
+use lang::tr;
 use isideload::{
     anisette::remote_v3::RemoteV3AnisetteProvider,
     auth::apple_account::{AppleAccount, TwoFactorCallbackParams, TwoFactorCallbackResponse},
@@ -209,13 +211,13 @@ async fn sign_and_install(app: &AppHandle, session: &mut Option<Session>, udid: 
     let progress = |step: &str, value: f64| {
         let _ = app.emit("progress", json!({ "step": step, "value": value }));
     };
-    progress("Connexion à l’iPhone", 0.0);
+    progress(tr("Connecting to the iPhone", "Connexion à l’iPhone"), 0.0);
     let provider = device::provider(udid).await?;
     device::trust(udid, &provider).await?;
 
-    progress("Connexion à Apple", 0.03);
+    progress(tr("Connecting to Apple", "Connexion à Apple"), 0.03);
     if session.is_none() {
-        let (email, password) = credentials()?.ok_or_else(|| Failure::new("login", "Connectez votre Apple ID.", ""))?;
+        let (email, password) = credentials()?.ok_or_else(|| Failure::new("login", tr("Sign in with your Apple ID.", "Connectez votre Apple ID."), ""))?;
         *session = Some(connect(app, &email, &password).await?);
     }
     let engine = session.as_mut().expect("session ouverte juste au-dessus");
@@ -223,14 +225,14 @@ async fn sign_and_install(app: &AppHandle, session: &mut Option<Session>, udid: 
     let info = IdeviceInfo::from_device(&provider).await?;
     engine.get_dev_session().ensure_device_registered(&team, &info.name, &info.udid, None).await?;
 
-    let signing = async |value: f32| progress("Signature", 0.05 + value as f64 * 0.7);
+    let signing = async |value: f32| progress(tr("Signing", "Signature"), 0.05 + value as f64 * 0.7);
     let (signed, _) = engine.sign_app(ipa.to_path_buf(), Some(team), Some(signing), None, Some(udid)).await?;
     let info = ipa::info_from_plist(&std::fs::read(signed.join("Info.plist"))?)?;
     let expires = ipa::profile_expiry(&std::fs::read(signed.join("embedded.mobileprovision"))?)
-        .ok_or_else(|| Failure::new("apple", "Le profil envoyé par Apple est illisible.", "ExpirationDate absente"))?;
+        .ok_or_else(|| Failure::new("apple", tr("The profile Apple sent can’t be read.", "Le profil envoyé par Apple est illisible."), "ExpirationDate absente"))?;
 
     install_app(&provider, &signed, |percent| {
-        let step = if percent < 70 { "Envoi sur l'iPhone" } else { "Installation" };
+        let step = if percent < 70 { tr("Sending to the iPhone", "Envoi sur l’iPhone") } else { tr("Installing", "Installation") };
         progress(step, 0.4 + percent as f64 * 0.006);
     })
     .await?;
@@ -264,6 +266,8 @@ fn main() {
                 let _ = window.set_focus();
             }
         }))
+        // L’interface connaît la langue avant de s’afficher.
+        .plugin(tauri::plugin::Builder::<tauri::Wry>::new("lang").js_init_script(format!("window.FRENCH = {}", *lang::FRENCH)).build())
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_updater::Builder::new().build())
         // Affichée une fois prête : sinon, un éclair blanc en mode sombre.

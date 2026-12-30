@@ -1,6 +1,11 @@
 const { core: { invoke }, event: { listen }, dialog, updater, webview } = window.__TAURI__;
 const $ = id => document.getElementById(id);
 
+// L’anglais est dans la page, le français à côté. window.FRENCH vient de l’app, selon la langue de l’ordinateur.
+const t = (en, fr) => window.FRENCH ? fr : en;
+document.documentElement.lang = t("en", "fr");
+if (window.FRENCH) for (const el of document.querySelectorAll("[data-fr]")) el.textContent = el.dataset.fr;
+
 let device = null, ipa = null, busy = false, email = null;
 
 function make(tag, props, ...children) {
@@ -20,11 +25,11 @@ const fail = e => say(e?.message ?? String(e), e?.message ? e : { detail: "" });
 
 function render() {
   document.body.classList.toggle("connected", !!device);
-  $("device").textContent = device?.name ?? "Branchez votre iPhone";
+  $("device").textContent = device?.name ?? t("Plug in your iPhone", "Branchez votre iPhone");
   $("system").textContent = device ? `iOS ${device.version}` : "";
-  $("account").textContent = email ? "Se déconnecter" : "Se connecter";
+  $("account").textContent = email ? t("Sign out", "Se déconnecter") : t("Sign in", "Se connecter");
   $("account").title = email ?? "";
-  $("pick").textContent = ipa ? "Changer" : "Choisir une IPA";
+  $("pick").textContent = ipa ? t("Change", "Changer") : t("Choose an IPA", "Choisir une IPA");
   $("install").hidden = !ipa;
   $("install").disabled = busy || !device;
   $("pick").disabled = $("account").disabled = $("devices").disabled = busy;
@@ -34,7 +39,7 @@ function render() {
 function progress(value) {
   $("phone").style.setProperty("--done", value ?? 0);
   $("phone").classList.toggle("working", value != null);
-  $("percent").textContent = value == null ? "" : `${Math.round(value * 100)} %`;
+  $("percent").textContent = value == null ? "" : `${Math.round(value * 100)}${t("%", " %")}`;
 }
 
 const done = yes => $("phone").classList.toggle("done", yes);
@@ -62,7 +67,7 @@ async function login(error = "") {
     const password = form?.get("password");
     box.password.value = "";
     if (!form) return false;
-    say("Connexion à Apple");
+    say(t("Connecting to Apple", "Connexion à Apple"));
     try {
       await invoke("login", { email: form.get("email"), password });
       email = await invoke("account");
@@ -82,21 +87,21 @@ const questions = {
     let other = null;
     const option = (text, value) => make("button", { type: "button", textContent: text, onclick: () => { other = value; box.close(); } });
     const number = numbers.find(n => n.id === selectedNumberId)?.numberWithDialCode;
-    $("code-hint").textContent = unknown ? "Où recevoir le code ?" : sms ? `Envoyé par SMS au ${number ?? "numéro choisi"}.` : "Affiché sur votre iPhone, votre Mac ou votre iPad.";
+    $("code-hint").textContent = unknown ? t("Where should Apple send the code?", "Où recevoir le code ?") : sms ? `${t("Sent by text to", "Envoyé par SMS au")} ${number ?? t("your number", "numéro choisi")}.` : t("Shown on your iPhone, Mac or iPad.", "Affiché sur votre iPhone, votre Mac ou votre iPad.");
     $("code-field").hidden = $("code-ok").hidden = unknown;
     input.disabled = unknown;
     input.value = "";
     $("code-other").replaceChildren(
-      ...(unknown ? [] : [option("Renvoyer", "ResendCode")]),
-      ...(unknown || sms ? [option("Sur mes appareils", "SendToDevices")] : []),
-      ...numbers.filter(n => unknown || !sms || n.id !== selectedNumberId).map(n => option(`SMS au ${n.numberWithDialCode}`, { SendSms: n.id })),
+      ...(unknown ? [] : [option(t("Resend", "Renvoyer"), "ResendCode")]),
+      ...(unknown || sms ? [option(t("On my devices", "Sur mes appareils"), "SendToDevices")] : []),
+      ...numbers.filter(n => unknown || !sms || n.id !== selectedNumberId).map(n => option(`${t("Text", "SMS au")} ${n.numberWithDialCode}`, { SendSms: n.id })),
     );
     const form = await open("code", lastError ?? "");
     return other ?? (form ? { SubmitCode: form.get("code").trim() } : null);
   },
   async certs(list) {
     $("certs-list").replaceChildren(...list.filter(c => c.serial).map(c =>
-      make("label", {}, make("input", { type: "checkbox", name: "serial", value: c.serial }), `${c.machine ?? "Appareil inconnu"} (${c.name ?? "sans nom"})`)));
+      make("label", {}, make("input", { type: "checkbox", name: "serial", value: c.serial }), `${c.machine ?? t("Unknown device", "Appareil inconnu")} (${c.name ?? t("unnamed", "sans nom")})`)));
     const picked = (await open("certs"))?.getAll("serial") ?? [];
     return picked.length ? picked : null;
   },
@@ -136,12 +141,12 @@ $("devices").onchange = async e => {
 };
 
 function remaining(app) {
-  if (app.present === false) return ["Supprimée de l’iPhone", true];
+  if (app.present === false) return [t("Deleted from the iPhone", "Supprimée de l’iPhone"), true];
   const hours = (app.expires - Date.now()) / 36e5;
-  if (hours <= 0) return ["Expirée", true];
-  if (hours < 24) return ["Expire dans moins d’un jour", true];
+  if (hours <= 0) return [t("Expired", "Expirée"), true];
+  if (hours < 24) return [t("Expires in less than a day", "Expire dans moins d’un jour"), true];
   const days = Math.floor(hours / 24);
-  return [`Encore ${days} jour${days > 1 ? "s" : ""}`, days < 2];
+  return [t(`${days} day${days > 1 ? "s" : ""} left`, `Encore ${days} jour${days > 1 ? "s" : ""}`), days < 2];
 }
 
 async function showApps() {
@@ -154,8 +159,8 @@ async function showApps() {
     const [text, late] = remaining(app);
     return make("li", {},
       make("div", {}, make("strong", { textContent: app.name }), make("span", { textContent: text, className: late ? "late" : "" })),
-      make("button", { className: "quiet", textContent: "Oublier", title: "Retire l’app de cette liste, pas de l’iPhone", onclick: () => forget(app) }),
-      make("button", { textContent: app.present === false ? "Réinstaller" : "Renouveler", onclick: () => work("renew", { udid, bundleId: app.bundle_id }, app.name) }));
+      make("button", { className: "quiet", textContent: t("Forget", "Oublier"), title: t("Removes the app from this list, not from the iPhone", "Retire l’app de cette liste, pas de l’iPhone"), onclick: () => forget(app) }),
+      make("button", { textContent: app.present === false ? t("Reinstall", "Réinstaller") : t("Renew", "Renouveler"), onclick: () => work("renew", { udid, bundleId: app.bundle_id }, app.name) }));
   }));
   render();
 }
@@ -175,7 +180,7 @@ async function choose(path) {
     say(info.version && `Version ${info.version}`);
   } catch (e) {
     ipa = null;
-    $("title").textContent = "Déposez une IPA ici";
+    $("title").textContent = t("Drop an IPA here", "Déposez une IPA ici");
     fail(e);
   }
   render();
@@ -186,7 +191,7 @@ async function work(command, args, name) {
   busy = true;
   done(false);
   $("title").textContent = name;
-  say("Connexion à l’iPhone");
+  say(t("Connecting to the iPhone", "Connexion à l’iPhone"));
   progress(0);
   render();
   try {
@@ -200,8 +205,8 @@ async function work(command, args, name) {
     }
     ipa = null;
     done(true);
-    $("title").textContent = `${name} est sur l’iPhone`;
-    say("Si elle ne s’ouvre pas : Réglages, Général, VPN et gestion de l’appareil, puis faites confiance à votre Apple ID. iOS peut aussi demander le mode développeur, dans Confidentialité et sécurité.");
+    $("title").textContent = `${name} ${t("is on your iPhone", "est sur l’iPhone")}`;
+    say(t("If it won’t open: Settings, General, VPN & Device Management, then trust your Apple ID. iOS may also ask for Developer Mode, in Privacy & Security.", "Si elle ne s’ouvre pas : Réglages, Général, VPN et gestion de l’appareil, puis faites confiance à votre Apple ID. iOS peut aussi demander le mode développeur, dans Confidentialité et sécurité."));
   } catch (e) {
     if (e.kind === "cancel") say(); else fail(e);
   } finally {
@@ -214,7 +219,7 @@ async function work(command, args, name) {
 
 listen("progress", ({ payload: { step, value } }) => { if (busy) { say(step); progress(value); } });
 $("install").onclick = () => work("install", { udid: device.udid, path: ipa.path }, ipa.name);
-$("pick").onclick = async () => choose(await dialog.open({ filters: [{ name: "App iPhone", extensions: ["ipa"] }] }));
+$("pick").onclick = async () => choose(await dialog.open({ filters: [{ name: t("iPhone app", "App iPhone"), extensions: ["ipa"] }] }));
 $("account").onclick = async () => {
   if (busy) return;
   busy = true;
@@ -235,16 +240,16 @@ webview.getCurrentWebview().onDragDropEvent(({ payload }) => {
 let declined;
 async function checkUpdate() {
   let update;
-  try { update = await updater.check(); } catch (e) { return console.warn("Mise à jour non vérifiée :", e); }
+  try { update = await updater.check(); } catch (e) { return console.warn("Update check failed:", e); }
   if (!update || update.version === declined) return;
   // L’installateur ferme l’app : jamais pendant une installation sur l’iPhone.
   while (busy || document.querySelector("dialog[open]")) await new Promise(r => setTimeout(r, 1000));
   $("update-title").textContent = `Version ${update.version}`;
-  $("update-notes").textContent = update.body ?? "";
+  $("update-notes").textContent = (update.body ?? "").split("\n---\n").at(t(0, -1)).trim();
   if (!(await open("update"))) { declined = update.version; return; }
   busy = true;
   render();
-  $("title").textContent = "Mise à jour";
+  $("title").textContent = t("Update", "Mise à jour");
   let total = 0, got = 0;
   try {
     await update.downloadAndInstall(({ event, data }) => {
@@ -253,8 +258,8 @@ async function checkUpdate() {
     });
     await invoke("restart"); // sur Mac ; sous Windows, l’installateur a déjà pris la main
   } catch (e) {
-    $("title").textContent = "Déposez une IPA ici";
-    say("La mise à jour n’a pas marché. Elle sera reproposée au prochain lancement.", { detail: String(e) });
+    $("title").textContent = t("Drop an IPA here", "Déposez une IPA ici");
+    say(t("The update didn’t work. It will be offered again next time you open the app.", "La mise à jour n’a pas marché. Elle sera reproposée au prochain lancement."), { detail: String(e) });
   }
   busy = false;
   progress(null);

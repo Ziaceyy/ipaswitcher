@@ -1,9 +1,10 @@
 # Publie une version pour Windows et Mac : les ordinateurs où IPASwitcher est installé la proposent d'eux-mêmes.
-# Usage : ./scripts/publier.ps1 -Version 1.0.1 -Notes "Ce qui change"
+# Usage : ./scripts/publier.ps1 -Version 1.0.1 -Notes "What changed" -NotesFr "Ce qui change"
 # Il faut GitHub CLI connecté (gh auth login) et la clé de signature, qui ne quitte jamais ce PC.
 param(
   [Parameter(Mandatory)][ValidatePattern('^\d+\.\d+\.\d+$')][string]$Version,
   [Parameter(Mandatory)][string]$Notes,
+  [Parameter(Mandatory)][string]$NotesFr,
   [string]$Key = "$HOME\.tauri\ipaswitcher.key"
 )
 $ErrorActionPreference = 'Stop'
@@ -11,6 +12,7 @@ $PSNativeCommandUseErrorActionPreference = $true
 Set-Location (Split-Path $PSScriptRoot)
 
 $repo = 'Ziaceyy/ipaswitcher'
+$Notes = "$($Notes.Trim())`n`n---`n`n$($NotesFr.Trim())".Replace("`r`n", "`n") # l'app montre la moitié de sa langue
 if (-not (Test-Path $Key)) { throw "Clé de signature introuvable : $Key" }
 if (gh release list --repo $repo --json tagName -q '.[].tagName' | Where-Object { $_ -eq "v$Version" }) { throw "La version $Version est déjà publiée" }
 

@@ -1,4 +1,4 @@
-"""Écrit LICENCES-TIERCES.txt : les licences de tout ce que l'app embarque. À relancer si Cargo.lock change."""
+"""Écrit THIRD-PARTY-LICENSES.txt : les licences de tout ce que l'app embarque. À relancer si Cargo.lock change."""
 import collections, json, pathlib, re, subprocess
 
 root = pathlib.Path(__file__).resolve().parent.parent
@@ -35,15 +35,15 @@ for p in sorted(packages.values(), key=lambda p: (p["name"], p["version"])):
     elif not files and "MPL" in p["license"]:
         texts["MPL"].append(name)
     elif not files:
-        texts[f'{p["license"]} : texte sur {p["repository"]}'].append(name)
+        texts[f'{p["license"]}: text at {p["repository"]}'].append(name)
 if "MPL" in texts:
     assert mpl, "texte de la MPL introuvable"
     texts[mpl] += texts.pop("MPL")
 
-inter = "Police Inter\n\n" + (root / "ui/inter-OFL.txt").read_text("utf-8").strip()
+inter = "Inter font\n\n" + (root / "ui/inter-OFL.txt").read_text("utf-8").strip()
 bar = "\n\n" + "=" * 78 + "\n"
-(root / "LICENCES-TIERCES.txt").write_text(
-    "IPASwitcher est sous licence MIT. Il embarque les composants suivants, sans modification.\n"
-    "Leur code source est disponible aux adresses indiquées.\n\n" + inter + "\n\n" + "\n".join(credits)
+(root / "THIRD-PARTY-LICENSES.txt").write_text(
+    "IPASwitcher is under the MIT license. It includes the following components, unmodified.\n"
+    "Their source code is available at the addresses below.\n\n" + inter + "\n\n" + "\n".join(credits)
     + "".join(f"{bar}{', '.join(n)}\n\n{t}" for t, n in texts.items()) + "\n", "utf-8", newline="\n")
 print(len(packages), "composants,", len(texts), "textes")
