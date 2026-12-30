@@ -42,7 +42,7 @@ try {
   gh run watch $run.databaseId --exit-status --interval 20 | Out-Null
   gh run download $run.databaseId --name mac --dir $out
   Remove-Item Env:TAURI_SIGNING_PRIVATE_KEY # la commande refuse la clé donnée deux fois
-  npx tauri signer sign --private-key-path $Key "$out/IPASwitcher.app.tar.gz" | Out-Null
+  npx tauri signer sign --private-key-path $Key --app-version $Version "$out/IPASwitcher.app.tar.gz" | Out-Null
 } finally { Remove-Item Env:RUSTFLAGS, Env:TAURI_SIGNING_PRIVATE_KEY, Env:TAURI_SIGNING_PRIVATE_KEY_PASSWORD -ErrorAction SilentlyContinue }
 
 $built = "src-tauri/target/release/bundle/nsis/IPASwitcher_${Version}_x64-setup.exe"
