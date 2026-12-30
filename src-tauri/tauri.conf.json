@@ -1,0 +1,39 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "IPASwitcher",
+  "identifier": "app.ipaswitcher",
+  "build": { "frontendDist": "../ui" },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "title": "IPASwitcher",
+        "width": 460,
+        "height": 720,
+        "minWidth": 380,
+        "minHeight": 520,
+        "visible": false
+      }
+    ],
+    "security": { "csp": "default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src ipc: http://ipc.localhost" }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis", "app", "dmg"],
+    "icon": ["icons/icon.ico", "icons/icon.icns", "icons/128x128@2x.png"],
+    "category": "Utility",
+    "publisher": "Ziaceyy",
+    "copyright": "© 2026 Ziaceyy, licence MIT",
+    "homepage": "https://ziaceyy.github.io/ipaswitcher/",
+    "resources": { "../LICENSE": "LICENSE.txt", "../LICENCES-TIERCES.txt": "LICENCES-TIERCES.txt" },
+    "createUpdaterArtifacts": true,
+    "macOS": { "minimumSystemVersion": "13.0", "signingIdentity": "-" },
+    "windows": { "nsis": { "installerIcon": "icons/icon.ico", "languages": ["French"] } }
+  },
+  "plugins": {
+    "updater": {
+      "endpoints": ["https://github.com/Ziaceyy/ipaswitcher/releases/latest/download/latest.json"],
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEREQjY1RjQwQ0ExODU3NjUKUldSbFZ4aktRRisyM1VUMVVlZ09oNHMxU0w3YXZKN2ZzYWozbkgzbWdSTHYrYXlBZHIyVlVoSFYK"
+    }
+  }
+}

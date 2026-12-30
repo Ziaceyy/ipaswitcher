@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>IPASwitcher</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <div>
+      <h1 id="device">Branchez votre iPhone</h1>
+      <p id="system"></p>
+    </div>
+    <select id="devices" aria-label="Choisir l’iPhone" hidden></select>
+    <button id="account" class="quiet"></button>
+  </header>
+
+  <main>
+    <div id="phone" aria-hidden="true"><b id="percent"></b><span id="bar"><i id="fill"></i></span><svg id="check" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 23.5 18.5 32 34 13"/></svg></div>
+    <h2 id="title">Déposez une IPA ici</h2>
+    <p id="status" role="status"></p>
+    <details id="more" hidden><summary>Détail technique</summary><pre id="detail"></pre></details>
+    <div class="actions">
+      <button id="pick">Choisir une IPA</button>
+      <button id="install" class="primary" hidden>Installer</button>
+    </div>
+  </main>
+
+  <section id="library" hidden>
+    <h3>Installées avec cet ordinateur</h3>
+    <ul id="apps"></ul>
+  </section>
+
+  <dialog id="login">
+    <form method="dialog">
+      <h2>Votre Apple ID</h2>
+      <p>Il signe vos apps. Le mot de passe reste chiffré sur cet ordinateur.</p>
+      <label>Adresse e-mail<input name="email" type="email" autocomplete="username" required></label>
+      <label>Mot de passe<input name="password" type="password" autocomplete="current-password" required></label>
+      <p class="error" role="alert"></p>
+      <div class="actions"><button type="button" data-cancel>Annuler</button><button class="primary">Se connecter</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="code">
+    <form method="dialog">
+      <h2>Code de vérification</h2>
+      <p id="code-hint"></p>
+      <label id="code-field">Code à 6 chiffres<input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="\s*[0-9]{6}\s*" maxlength="8" required></label>
+      <p class="error" role="alert"></p>
+      <div id="code-other"></div>
+      <div class="actions"><button type="button" data-cancel>Annuler</button><button id="code-ok" class="primary">Valider</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="certs">
+    <form method="dialog">
+      <h2>Trop de certificats</h2>
+      <p>Apple n’en permet pas un de plus. Celui que vous retirez coupe les apps qu’il a signées, y compris depuis Xcode.</p>
+      <div id="certs-list"></div>
+      <div class="actions"><button type="button" data-cancel>Annuler</button><button class="danger">Retirer</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="update">
+    <form method="dialog">
+      <h2 id="update-title"></h2>
+      <pre id="update-notes"></pre>
+      <p class="error" role="alert"></p>
+      <div class="actions"><button type="button" data-cancel>Plus tard</button><button id="update-ok" class="primary">Mettre à jour</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,50 @@
+# Construit la version Mac (Apple Silicon et Intel). Lancé par scripts/publier.ps1.
+# La clé des mises à jour ne vient jamais ici : le script signe le résultat sur le PC.
+name: Mac
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  mac:
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+      - run: rustup target add aarch64-apple-darwin x86_64-apple-darwin
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+      - run: npm ci
+      - run: npm test
+      - run: npm run installer -- --target universal-apple-darwin --config '{"bundle":{"createUpdaterArtifacts":false}}'
+      - name: Vérifier et ranger
+        run: |
+          bundle=src-tauri/target/universal-apple-darwin/release/bundle
+          app=$bundle/macos/IPASwitcher.app
+          mkdir out
+          codesign --verify --deep --strict --verbose=2 "$app"
+          lipo -archs "$app/Contents/MacOS/ipaswitcher"
+          cp $bundle/dmg/*.dmg out/IPASwitcher.dmg
+          COPYFILE_DISABLE=1 tar -czf out/IPASwitcher.app.tar.gz -C $bundle/macos IPASwitcher.app
+      - name: Installer depuis le DMG et lancer
+        run: |
+          hdiutil attach out/IPASwitcher.dmg -nobrowse -mountpoint /tmp/dmg
+          cp -R /tmp/dmg/IPASwitcher.app /Applications/
+          hdiutil detach /tmp/dmg
+          open /Applications/IPASwitcher.app
+          sleep 10
+          pgrep -x ipaswitcher
+          screencapture -x essai.png || true
+          cat ~/Library/Logs/app.ipaswitcher/* || true
+      - uses: actions/upload-artifact@v7
+        with:
+          name: mac
+          path: out
+          retention-days: 7
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: essai
+          path: essai.png
+          if-no-files-found: ignore
+          retention-days: 7

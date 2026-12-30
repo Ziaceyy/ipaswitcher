@@ -1,0 +1,5 @@
+{
+  "identifier": "ui",
+  "windows": ["main"],
+  "permissions": ["core:default", "dialog:allow-open", "updater:default"]
+}

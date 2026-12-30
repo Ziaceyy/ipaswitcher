@@ -1,0 +1,13 @@
+{
+  "name": "ipaswitcher",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "app": "tauri dev",
+    "installer": "tauri build",
+    "test": "cargo test --manifest-path src-tauri/Cargo.toml"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.13.1"
+  }
+}
